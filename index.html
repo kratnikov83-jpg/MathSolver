@@ -92,7 +92,20 @@ function school(kind,src){
  case 'rhombus':need(2);pos(a,b);return out(a*b/2,'S = d₁d₂/2.');
  case 'box':need(3);pos(a,b,c);return out('V = '+f(a*b*c)+'; S = '+f(2*(a*b+b*c+a*c)),'V = abc; S = 2(ab+bc+ac).');
  case 'cylinder':need(2);pos(a,b);return out('V ≈ '+f(Math.PI*a*a*b),'V = πr²h.');
- case 'system':{need(6);let D=a*e-b*d,Dx=c*e-b*g,Dy=a*g-c*d;if(D===0)throw Error('Определитель равен нулю: требуется отдельный анализ совместности');return out('x = '+f(Dx/D)+'; y = '+f(Dy/D),'Метод Крамера: D = '+f(D)+', Dₓ = '+f(Dx)+', Dᵧ = '+f(Dy)+'.\nx = Dₓ/D; y = Dᵧ/D.')}
+ case 'system':{
+  need(6);
+  const scale=Math.max(...parts.map(s=>(s.split('.')[1]||'').length));
+  const exact=s=>{let [w,z='']=s.replace(/^[+-]/,'').split('.');return (s.startsWith('-')?-1n:1n)*BigInt((w||'0')+z.padEnd(scale,'0'))};
+  const [A,B,C,E,F,G]=parts.map(exact);
+  const det=A*F-B*E,dx=C*F-B*G,dy=A*G-C*E;
+  if(det===0n){
+   const inconsistent=dx!==0n||dy!==0n||(A===0n&&B===0n&&C!==0n)||(E===0n&&F===0n&&G!==0n);
+   return out(inconsistent?'Нет решений':'Бесконечно много решений','D = 0. '+(inconsistent?'Уравнения несовместны.':'Уравнения совместны, единственного решения нет.'));
+  }
+  const dec=n=>{const x=Number(String(n)+'e-'+(2*scale));if(!Number.isFinite(x)||(n!==0n&&x===0))throw Error('Определитель вне численного диапазона');return x};
+  const D=dec(det),Dx=dec(dx),Dy=dec(dy);
+  return out('x = '+f(Dx/D)+'; y = '+f(Dy/D),'Метод Крамера: D = '+f(D)+', Dₓ = '+f(Dx)+', Dᵧ = '+f(Dy)+'.\nx = Dₓ/D; y = Dᵧ/D.')
+ }
  case 'linearineq':{need(3);if(!a)throw Error('Коэффициент x должен быть ненулевым');return out('x '+(a>0?'>':'<')+' '+f((c-b)/a),'ax+b > c → ax > c−b. При делении на отрицательное число знак меняется.')}
  case 'distance':need(4);return out(Math.hypot(c-a,d-b),'AB = √((x₂−x₁)²+(y₂−y₁)²).');
  default:throw Error('Неизвестный раздел');
