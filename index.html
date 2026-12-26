@@ -77,7 +77,7 @@ function school(kind,src){
  case 'proportion':need(3);if(!b)throw Error('Знаменатель b не может быть нулём');if(!a)return out(!c?'Любое x ≠ 0':'Нет решений','ОДЗ: x ≠ 0. При a = 0 равенство возможно только при c = 0.');if(!c)return out('Нет решений','ОДЗ: x ≠ 0. При c = 0 правая часть равна нулю, левая — нет.');return out(b*c/a,'ОДЗ: x ≠ 0. Из a/b = c/x получаем ax = bc, x = bc/a.');
  case 'gcd':case 'lcm':{need(2);int(a);int(b);let x=a,y=b;const steps=[];while(y){steps.push(x+' = '+y+' × '+Math.floor(x/y)+' + '+x%y);[x,y]=[y,x%y]}return out(kind==='gcd'?x:a/x*b,steps.join('\n')+(kind==='gcd'?'\nПоследний ненулевой остаток — НОД.':'\nНОК = a × b / НОД.'))}
  case 'arithmetic':need(3);int(c);return out('aₙ = '+f(a+(c-1)*b)+'; Sₙ = '+f(c*(2*a+(c-1)*b)/2),'aₙ = a₁ + (n−1)d\nSₙ = n(2a₁+(n−1)d)/2.');
- case 'geometric':need(3);int(c);if(c>1000)throw Error('Максимум 1000 членов');return out('bₙ = '+f(a*b**(c-1))+'; Sₙ = '+f(b===1?a*c:a*(b**c-1)/(b-1)),'bₙ = b₁qⁿ⁻¹\nSₙ = b₁(qⁿ−1)/(q−1), при q=1: Sₙ=nb₁.');
+ case 'geometric':need(3);int(c);if(c>1000)throw Error('Максимум 1000 членов');let term=a,sum=a;for(let i=1;i<c;i++){term*=b;sum+=term}return out('bₙ = '+f(term)+'; Sₙ = '+f(sum),'bₙ = b₁qⁿ⁻¹\nSₙ = b₁ + b₂ + … + bₙ (последовательное суммирование).');
  case 'mean':return out(v.reduce((x,y)=>x+y,0)/v.length,'Сумма чисел делится на их количество.');
  case 'median':{let z=[...v].sort((x,y)=>x-y),i=Math.floor(z.length/2);return out(z.length%2?z[i]:(z[i-1]+z[i])/2,'Упорядоченный ряд: '+z.join('; ')+'. Берём середину ряда.')}
  case 'range':return out(Math.max(...v)-Math.min(...v),'Размах = максимум − минимум.');
