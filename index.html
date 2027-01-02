@@ -18,7 +18,7 @@ function equation(s){
  function coeff(s){
   let out=[0n,0n,0n];if(!s)throw Error('Пустая сторона');
   let terms=s.match(/[+-]?[^+-]+/g)||[];if(terms.join('')!==s)throw Error('Неверное уравнение');
-  for(let term of terms){let m=term.match(/^([+-]?)(?:(\d+(?:\.\d+)?)(?:\*)?)?x(?:\^([12]))?$/);if(m)out[Number(m[3]||1)]+=exact(m[1]+(m[2]||'1'));else if(/^[+-]?\d+(?:\.\d+)?$/.test(term))out[0]+=exact(term);else throw Error('В этой версии: только многочлены без скобок до x^2')}
+  for(let term of terms){let m=term.match(/^([+-]?)(?:((?:\d+(?:\.\d*)?|\.\d+))(?:\*)?)?x(?:\^([12]))?$/);if(m)out[Number(m[3]||1)]+=exact(m[1]+(m[2]||'1'));else if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(term))out[0]+=exact(term);else throw Error('В этой версии: только многочлены без скобок до x^2')}
   return out
  }
  let l=coeff(sides[0]),r=coeff(sides[1]),[C,B,A]=l.map((n,i)=>n-r[i]);
